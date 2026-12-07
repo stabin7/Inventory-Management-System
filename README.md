@@ -1,5 +1,30 @@
 # Inventory-Management-System
-Inventory Management SystemA lightweight, console-based Inventory Management System built in Java. This project demonstrates core object-oriented programming (OOP) principles by separating inventory state management from item addition, retrieval, and testing operations.Table of ContentsProject OverviewFeaturesProject StructureClass DescriptionsPrerequisitesGetting StartedRunning in Eclipse IDERunning via Command LineUsageFuture EnhancementsLicenseProject OverviewThe Inventory Management System (com.version1) is designed to manage stock items efficiently through modular Java classes. It provides a clean separation of concerns between storing inventory data, adding new items, retrieving existing items, and executing test workflows.FeaturesAdd Items: Insert new items or update stock quantities in the inventory.Retrieve Items: Fetch or remove items from the inventory safely.Centralized Inventory Logic: Encapsulated inventory state and operations within a dedicated Inventory class.Dedicated Test Driver: Includes a Test class to run and verify inventory operations.Eclipse Ready: Pre-configured with .project, .classpath, and .settings for seamless import into Eclipse IDE.Project StructureInventoryManagementSystem/
+# Inventory Management System
+
+A console-based Java application for managing product inventory with capacity tracking, duplicate ID prevention, and item lookup. Built using core Java collections (`LinkedHashMap`) and object-oriented design principles.
+
+---
+
+## Features
+
+- **Add Products:** Store items with a unique integer ID, product name, and quantity.
+- **Capacity Enforcement:** Enforces a maximum inventory capacity of **500 units**, blocking additions that exceed available space.
+- **Duplicate & Input Validation:**
+  - Prevents duplicate product IDs.
+  - Rejects blank product names and quantities less than or equal to zero.
+  - Handles non-numeric inputs gracefully using `InputMismatchException` during product addition and retrieval.
+- **Retrieve Products:** Look up any stored product by its ID and display its details.
+- **Check Available Space:** View remaining unit capacity in real time or see when the inventory is full.
+- **Interactive CLI Menu:** Continuous menu-driven loop for performing operations until exit.
+
+---
+
+## Project Structure
+
+```text
+InventoryManagementSystem/
+├── .classpath
+├── .project
 ├── .settings/
 │   ├── org.eclipse.core.resources.prefs
 │   └── org.eclipse.jdt.core.prefs
@@ -10,16 +35,109 @@ Inventory Management SystemA lightweight, console-based Inventory Management Sys
 │           ├── Inventory.class
 │           ├── RetrieveItem.class
 │           └── Test.class
-├── src/
-│   └── com/
-│       └── version1/
-│           ├── AddItem.java
-│           ├── Inventory.java
-│           ├── RetrieveItem.java
-│           └── Test.java
-├── .classpath
-└── .project
-Class DescriptionsAll source files reside in the com.version1 package under src/com/version1/:ClassFileDescriptionInventoryInventory.javaCore class responsible for maintaining the inventory data structure and providing methods to manage stock levels.AddItemAddItem.javaHandles the logic/task for adding items into the Inventory.RetrieveItemRetrieveItem.javaHandles the logic/task for retrieving or removing items from the Inventory.TestTest.javaThe main entry point (main method) used to initialize the system, execute operations, and test the inventory workflow.PrerequisitesJava Development Kit (JDK): JDK 8 or higher installed on your machine.IDE (Optional): Eclipse IDE for Java Developers (recommended, as Eclipse configuration files are included).Getting StartedRunning in Eclipse IDEExtract InventoryManagementSystem.zip to your preferred workspace directory.Open Eclipse IDE.Go to File > Import...Select General > Existing Projects into Workspace and click Next.Browse to the extracted InventoryManagementSystem folder and click Finish.In the Package Explorer, navigate to src/com/version1/Test.java.Right-click Test.java and select Run As > Java Application.Running via Command LineExtract the zip file and navigate to the project root directory:cd InventoryManagementSystem
-Compile the source files into the bin directory:javac -d bin src/com/version1/*.java
-Run the Test class:java -cp bin com.version1.Test
-UsageOnce Test.java is executed, the program will run the configured inventory operations (adding items, retrieving items, and displaying inventory status) in the console.Note: If your Test.java uses interactive console prompts (e.g., via Scanner), follow the on-screen menu to add or retrieve items. If it runs automated test cases or multithreaded tasks, observe the console output for execution results.Future EnhancementsAdd persistent storage using a database (MySQL/PostgreSQL) or file I/O (CSV/JSON).Implement input validation and custom exception handling (e.g., OutOfStockException).Add unit tests using JUnit.Build a graphical user interface (JavaFX/Swing) or REST API (Spring Boot).LicenseThis project is open-source and available for educational and personal use.
+└── src/
+    └── com/
+        └── version1/
+            ├── AddItem.java
+            ├── Inventory.java
+            ├── RetrieveItem.java
+            └── Test.java
+```
+
+---
+
+## Class Overview (`com.version1`)
+
+| Class | Responsibility |
+| :--- | :--- |
+| **`AddItem`** | Immutable product model storing `id`, `prname` (name), and `pQuant` (quantity). Overrides `toString()` for formatted console display. |
+| **`Inventory`** | Core business logic. Manages products in a `LinkedHashMap<Integer, AddItem>`, enforces the `500`-unit `CAPACITY` limit, tracks `totalQuantity`, and exposes `addProduct()`, `findProduct()`, and `getAvailableSpace()`. |
+| **`RetrieveItem`** | Handles product lookup via `retrieveProduct(int id)` using an injected `Inventory` instance, printing either the product details or a not-found message. |
+| **`Test`** | Application entry point (`main` method). Runs the interactive `Scanner`-based CLI menu and delegates user actions to `Inventory` and `RetrieveItem`. |
+
+---
+
+## Prerequisites
+
+- **Java Development Kit (JDK):** Configured for **Java 25** (compatible with **Java 11+** due to `String.isBlank()`).
+- **IDE (Optional):** Eclipse IDE (pre-configured with `.project` and `.classpath`), IntelliJ IDEA, or VS Code.
+
+---
+
+## Getting Started
+
+### Option 1: Run from the Command Line
+
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/](https://github.com/)<your-username>/<your-repo-name>.git
+   cd <your-repo-name>/InventoryManagementSystem
+   ```
+
+2. **Compile the source files:**
+   ```bash
+   javac -d bin src/com/version1/*.java
+   ```
+
+3. **Run the application:**
+   ```bash
+   java -cp bin com.version1.Test
+   ```
+
+### Option 2: Run in Eclipse IDE
+
+1. Open Eclipse and select **File > Import > General > Existing Projects into Workspace**.
+2. Browse to the `InventoryManagementSystem` folder and click **Finish**.
+3. Open `src/com/version1/Test.java`.
+4. Right-click inside the editor and select **Run As > Java Application**.
+
+---
+
+## Usage Example
+
+```text
+************************
+1. Add to the inventory
+2. Retrieve product
+3. Check available space
+4. Exit
+Enter your choice: 1
+Enter product ID: 101
+Enter product name: Wireless Mouse
+Enter quantity: 50
+Product added successfully.
+
+************************
+1. Add to the inventory
+2. Retrieve product
+3. Check available space
+4. Exit
+Enter your choice: 2
+Enter product ID: 101
+ID: 101, Name: Wireless Mouse, Quantity: 50
+
+************************
+1. Add to the inventory
+2. Retrieve product
+3. Check available space
+4. Exit
+Enter your choice: 3
+Available space: 450 units
+
+************************
+1. Add to the inventory
+2. Retrieve product
+3. Check available space
+4. Exit
+Enter your choice: 4
+Exiting inventory system.
+```
+
+---
+
+## Future Enhancements
+
+- Add options to **update quantities**, **remove products**, and **list all items** in inventory.
+- Wrap the main menu `choice` input in a `try-catch` block to prevent crashes on non-numeric menu selections.
+- Persist inventory data using file storage (CSV/JSON) or a relational database (JDBC).
+- Add unit tests with JUnit.
